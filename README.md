@@ -1,4 +1,4 @@
-# Movie Review Sentiment Analysis (CodeNova Task 2)
+# Movie Review Sentiment Analysis
 
 End-to-end **binary sentiment classification** using the [IMDb movie reviews dataset](https://huggingface.co/datasets/stanfordnlp/imdb), TF-IDF, Logistic Regression, and Multinomial Naive Bayes.
 
