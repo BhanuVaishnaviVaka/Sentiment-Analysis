@@ -32,7 +32,23 @@ After running training:
 - `results/model_comparison.png`
 - `results/prediction_logs.csv`
 
-Generated artifacts are intentionally excluded from Git until training runs. **No accuracy scores are reported without execution.**
+## Verified Google Colab results (5 December 2026)
+
+The uploaded Colab evaluation reports confirm the following on the **official 25,000-review IMDb test split**:
+
+| Metric | Measured value |
+|---|---:|
+| Selected model | Logistic Regression |
+| Logistic Regression validation accuracy | 90.26% |
+| Multinomial Naive Bayes validation accuracy | 87.82% |
+| Held-out test accuracy | **90.288%** |
+| Macro F1-score | **90.2879%** |
+| Negative class precision / recall / F1 | 90.55% / 89.97% / 90.26% |
+| Positive class precision / recall / F1 | 90.03% / 90.61% / 90.32% |
+
+The original Colab output files `results/metrics.json`, `results/validation_comparison.csv`, and `results/classification_report.csv` are committed to this repository. Larger generated plots, full prediction logs, and serialized model weights are available from the corresponding Colab run and may be added separately.
+
+The model's Gradio demo also correctly classified the example review *"The acting was brilliant."* as positive. This is a functional demonstration, not a substitute for the held-out test evaluation.
 
 ## Limitations
 This project is trained on **movie reviews** and predicts negative versus positive, not neutral sentiment. Domain shift, sarcasm and nuanced reviews can affect predictions. Returned model probabilities are not guarantees of correctness. Only load trusted `joblib` files.
