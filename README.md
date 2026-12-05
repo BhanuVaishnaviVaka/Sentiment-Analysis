@@ -3,13 +3,12 @@
 End-to-end **binary sentiment classification** using the [IMDb movie reviews dataset](https://huggingface.co/datasets/stanfordnlp/imdb), TF-IDF, Logistic Regression, and Multinomial Naive Bayes.
 
 ## Notebook
-Open `Sentiment_Analysis.ipynb` in Google Colab and run each cell from top to bottom. The notebook includes dataset exploration, a train/validation split, model comparison, held-out test evaluation, visualizations, prediction examples, and an interactive Gradio demo.
+Open `Sentiment_Analysis.ipynb` in Google Colab and run each cell from top to bottom. The notebook includes dataset exploration, a train/validation split, model comparison, held-out test evaluation, visualizations, and predictions in the notebook.
 
 ## Reusable scripts
 ```bash
 pip install -r requirements.txt
 python train.py
-python app.py
 ```
 Use `python train.py --max-reviews 20000` for a smaller balanced dataset sample.
 
@@ -20,7 +19,7 @@ Use `python train.py --max-reviews 20000` for a smaller balanced dataset sample.
 4. Compare Logistic Regression and Multinomial Naive Bayes on validation accuracy.
 5. Select the best model, refit it on all 25,000 training reviews, and evaluate it on the untouched 25,000-review test split.
 6. Export a classification report, confusion matrix, predictions, model-comparison chart, and a reusable model.
-7. Launch a simple Gradio sentiment classifier.
+7. Inspect sentiment predictions in the notebook.
 
 ## Generated artifacts
 After running training:
@@ -48,10 +47,10 @@ The uploaded Colab evaluation reports confirm the following on the **official 25
 
 The original Colab output files `results/metrics.json`, `results/validation_comparison.csv`, and `results/classification_report.csv` are committed to this repository. Larger generated plots, full prediction logs, and serialized model weights are available from the corresponding Colab run and may be added separately.
 
-The model's Gradio demo also correctly classified the example review *"The acting was brilliant."* as positive. This is a functional demonstration, not a substitute for the held-out test evaluation.
+Notebook prediction examples can be used to inspect the model's output; this is not a substitute for the held-out test evaluation.
 
 ## Limitations
 This project is trained on **movie reviews** and predicts negative versus positive, not neutral sentiment. Domain shift, sarcasm and nuanced reviews can affect predictions. Returned model probabilities are not guarantees of correctness. Only load trusted `joblib` files.
 
 ## Tools
-Python, NumPy, pandas, scikit-learn, TF-IDF, Hugging Face Datasets, Matplotlib, Gradio, joblib.
+Python, NumPy, pandas, scikit-learn, TF-IDF, Hugging Face Datasets, Matplotlib, joblib.
